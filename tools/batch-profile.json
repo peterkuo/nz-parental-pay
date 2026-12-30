@@ -1,0 +1,99 @@
+{
+  "version": "1.1.0",
+  "sourceVersion": "calculator-kit-1.1.0",
+  "shared": [
+    "calc-kit.js",
+    "tools/calculator-kit/calc-kit.css",
+    "tools/calculator-kit/runtime/json-schema-check.mjs",
+    "tools/calculator-kit/runtime/numeric.mjs",
+    "tools/calculator-kit/runtime/calendar.mjs",
+    "tools/calculator-kit/runtime/guardrails.mjs",
+    "tools/calculator-kit/runtime/primitives.mjs",
+    "tools/calculator-kit/runtime/validate.mjs",
+    "tools/calculator-kit/runtime/engine.mjs",
+    "tools/calculator-kit/runtime/runtime-ui.mjs"
+  ],
+  "artifacts": [
+    "calc-descriptor.js",
+    "tools/calculator-kit/descriptor.json",
+    "tools/calculator-kit/calculator-kit.lock.json",
+    "tools/oracles/index.json"
+  ],
+  "checks": {
+    "amountInput": {
+      "kind": "amount",
+      "basis": "PLEPA 1987 §71M: Employee weekly earnings input accepts non-negative NZD 0.00..500,000.00 with 2 decimals",
+      "regional": true
+    },
+    "ordinaryPayInvalid": {
+      "kind": "field",
+      "basis": "PLEPA 1987 §71M(1)(a): Ordinary weekly pay accepts 0.00..500,000.00 NZD",
+      "regional": true
+    },
+    "avgIncomeInvalid": {
+      "kind": "field",
+      "basis": "PLEPA 1987 §71M(1)(a): Highest 26-week average weekly income accepts 0.00..500,000.00 NZD",
+      "regional": true
+    },
+    "seNet12mInvalid": {
+      "kind": "field",
+      "basis": "PLEPA 1987 §71M(1A)(b)(ii): Signed 12-month self-employed net income accepts -5,000,000.00..5,000,000.00 NZD",
+      "regional": true
+    },
+    "weeksWorkedInvalid": {
+      "kind": "field",
+      "basis": "PLEPA 1987 §71CA: Qualifying weeks worked in 52w accepts integer 0..52",
+      "regional": true
+    },
+    "standardWeeksInvalid": {
+      "kind": "field",
+      "basis": "PLEPA 1987 §71L(1)(a): Standard PPL duration accepts integer 1..26 weeks",
+      "regional": true
+    },
+    "pretermWeeksInvalid": {
+      "kind": "field",
+      "basis": "PLEPA 1987 §71DA: Preterm baby payment duration accepts integer 0..13 weeks",
+      "regional": true
+    },
+    "stdKitHoursInvalid": {
+      "kind": "field",
+      "basis": "PLEPA 1987 §71CE: Standard PPL KIT hours accepts integer 0..200",
+      "regional": true
+    },
+    "workTestWeeksBoundary": {
+      "kind": "boundary",
+      "basis": "PLEPA 1987 §71CA: 26 of 52 weeks qualifying work test cliff",
+      "regional": true
+    },
+    "workTestHoursBoundary": {
+      "kind": "boundary",
+      "basis": "PLEPA 1987 §71CA: 10.0 hours/week (100 tenths) qualifying work test cliff",
+      "regional": true
+    },
+    "empCapBoundary2026": {
+      "kind": "boundary",
+      "basis": "IRD 2026/27 PPL maximum weekly gross cap NZ.05 eff. 2026-07-01",
+      "regional": true
+    },
+    "kit64hBoundary": {
+      "kind": "boundary",
+      "basis": "PLEPA 1987 §71CE: 64-hour standard KIT cap boundary (breach at wk 15 leaves 14w payable)",
+      "regional": true
+    },
+    "pretermKit18hBoundary": {
+      "kind": "boundary",
+      "basis": "PLEPA 1987 §71DB(4): Preterm KIT 3h × 6w = 18h cap boundary; 19h at wk 4 preserves standard 26w PPL",
+      "regional": true
+    },
+    "dateTransitionApril2026": {
+      "kind": "boundary",
+      "basis": "IRD KiwiSaver on PPL: employer-equivalent matching rises from 3.0% to 3.5% on 2026-04-01",
+      "regional": true
+    },
+    "dateTransitionJuly2026": {
+      "kind": "boundary",
+      "basis": "IRD annual 1 July indexation: PPL max weekly rate rises from .66 to .05 on 2026-07-01",
+      "regional": true
+    }
+  }
+}

@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 1,
+  "status": "confirmed",
+  "device": "general",
+  "checkedVersion": "v001",
+  "sources": [
+    {
+      "id": "devices",
+      "kind": "approved",
+      "source": "webapp-kit/design.md",
+      "section": "適用範圍與裝置優先順序",
+      "scope": "紐西蘭 2026/27、2026-Q2 過渡期與 2025/26 法定育嬰留職停薪津貼（PPL：2026-07-01 起上限 NZ$811.05/wk、自僱下限 NZ$239.50/wk 含虧損支援；早產兒最多 13 週與免除 28 天 KIT 禁令、早產 KIT 超時保留標準 26 週、64 小時 KIT 與 3.5% IRD KiwiSaver 配對）之桌機雙欄一屏、手機直橫向觸控與 A4 列印",
+      "reason": "一般全裝置法規試算工具，支援桌機鍵鼠、手機觸控與無頭離線單檔",
+      "version": "R219 r3"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "nz-parental-pay-2026",
+      "name": "選擇 2026/27、2026-Q2 或 2025/26 費率區間、輸入受僱或自僱所得（含虧損）、工作測試週數與時數、標準／早產週數、KIT 時數與可選 KiwiSaver／雇主補差，核對每週與總額給付",
+      "sources": [
+        "devices"
+      ],
+      "environments": [
+        {
+          "id": "phone",
+          "level": "primary",
+          "mobile": true,
+          "inputs": ["touch"],
+          "hardware": [],
+          "orientation": "portrait",
+          "css": { "min": [360, 740], "sample": [390, 844], "max": [1024, 1366] },
+          "dpr": [1],
+          "minimum": "頂列 ≤ 44px，首屏即見法定 PPL 總額、雙週實領參考、早產／KIT 合規狀態與 KiwiSaver 配對",
+          "fallback": "保留完整數值輸入、快速情境與純文字複製區",
+          "reason": "紐西蘭準父母於手機快速試算 2026/27 PPL 與早產／KIT 規則"
+        },
+        {
+          "id": "landscape",
+          "level": "primary",
+          "mobile": true,
+          "inputs": ["touch"],
+          "hardware": [],
+          "orientation": "landscape",
+          "css": { "min": [740, 360], "sample": [844, 390], "max": [1366, 1024] },
+          "dpr": [1],
+          "minimum": "橫向旋轉後無水平溢位或遮擋，所有按鈕熱區 ≥ 44px",
+          "fallback": "保留垂直捲動與完整輸入結果對應",
+          "reason": "行動裝置橫向檢視與平板分割畫面"
+        },
+        {
+          "id": "desktop",
+          "level": "primary",
+          "mobile": false,
+          "inputs": ["mouse", "keyboard"],
+          "hardware": [],
+          "orientation": "any",
+          "css": { "min": [640, 480], "sample": [1280, 800], "max": [1920, 1080] },
+          "dpr": [1],
+          "minimum": "1280×800 左結果右輸入雙欄一屏收盡，支援鍵盤輸入、CSV 匯出與乾淨 A4 列印",
+          "fallback": "窄視窗自動退回單欄堆疊，保留全部功能",
+          "reason": "桌面瀏覽器核對 2025/26 vs 2026-Q2 vs 2026/27 調升差異、KIT 合規與匯出明細"
+        }
+      ]
+    }
+  ]
+}

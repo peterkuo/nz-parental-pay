@@ -1,0 +1,14 @@
+{
+  "name": "New Zealand Paid Parental Leave Calculator (2026/27)",
+  "short_name": "NZ Parental Pay",
+  "description": "New Zealand 2026/27, 2026-Q2 & 2025/26 Paid Parental Leave (PPL $811.05/wk from 1 Jul 2026, self-employed floor $239.50/wk), Preterm Baby Payments (up to 13w), Keeping in Touch (64h + 3h/preterm wk) & 3.5% IRD KiwiSaver calculator — 100% offline.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f5f3ee",
+  "theme_color": "#f5f3ee",
+  "icons": [
+    { "src": "./icons/app-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "./icons/app-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}

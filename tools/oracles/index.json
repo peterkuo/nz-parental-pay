@@ -1,0 +1,1225 @@
+{
+  "schemaVersion": "1.0.0",
+  "appId": "nz-parental-pay",
+  "cases": [
+    {
+      "id": "nz-01-emp-cap-2026-27",
+      "origin": "independent-hand-calculation",
+      "kind": "golden",
+      "ruleVersion": "nz-ppl-2026-27",
+      "evaluationDate": "2026-07-15",
+      "sourceRefs": [
+        "PLEPA-1987-Part7A",
+        "IRD-PPL-2026",
+        "ACC-2001-s11"
+      ],
+      "derivation": [
+        "2026/27 employee $1,200/wk capped at $811.05/wk × 26w = $21,087.30; 3.5% IRD KiwiSaver = $738.06"
+      ],
+      "input": {
+        "employmentType": "employee",
+        "ordinaryWeeklyPayNzd": "1200.00",
+        "averageWeeklyIncomeNzd": "1150.00",
+        "netIncome12mNzd": "45000.00",
+        "netIncome6mNzd": "22500.00",
+        "weeksWorkedIn52": "52",
+        "avgHoursTenths": "400",
+        "standardWeeks": "26",
+        "isPretermBirth": "0",
+        "pretermWeeks": "0",
+        "workedWithinFirst28Days": "0",
+        "kitMutuallyAgreed": "1",
+        "pretermKitHours": "0",
+        "pretermKitBreachWeek": "1",
+        "standardKitHours": "0",
+        "standardKitBreachWeek": "1",
+        "kiwiSaverOptIn": "1",
+        "employerTopUpWeeks": "0",
+        "employerTopUpTargetPct": "100"
+      },
+      "expected": {
+        "eligiblePPL": true,
+        "weeklyGrossPplCents": "81105",
+        "fortnightlyGrossPplCents": "162210",
+        "payableTotalPplCents": "2108730",
+        "irdKiwiSaverTotalCents": "73806"
+      }
+    },
+    {
+      "id": "nz-02-emp-part-time-no-floor",
+      "origin": "independent-hand-calculation",
+      "kind": "golden",
+      "ruleVersion": "nz-ppl-2026-27",
+      "evaluationDate": "2026-07-15",
+      "sourceRefs": [
+        "PLEPA-1987-Part7A",
+        "IRD-PPL-2026",
+        "ACC-2001-s11"
+      ],
+      "derivation": [
+        "2026/27 employee $180 ord / $210 avg26 (no SE floor) -> $210/wk × 26w = $5,460.00; 3.5% KS = $191.10"
+      ],
+      "input": {
+        "employmentType": "employee",
+        "ordinaryWeeklyPayNzd": "180.00",
+        "averageWeeklyIncomeNzd": "210.00",
+        "weeksWorkedIn52": "30",
+        "avgHoursTenths": "120",
+        "standardWeeks": "26",
+        "kiwiSaverOptIn": "1"
+      },
+      "expected": {
+        "eligiblePPL": true,
+        "weeklyGrossPplCents": "21000",
+        "payableTotalPplCents": "546000",
+        "irdKiwiSaverTotalCents": "19110"
+      }
+    },
+    {
+      "id": "nz-03-emp-exact-cap",
+      "origin": "independent-hand-calculation",
+      "kind": "golden",
+      "ruleVersion": "nz-ppl-2026-27",
+      "evaluationDate": "2026-07-15",
+      "sourceRefs": [
+        "PLEPA-1987-Part7A",
+        "IRD-PPL-2026",
+        "ACC-2001-s11"
+      ],
+      "derivation": [
+        "2026/27 employee at exact $811.05 cap, KS opted out"
+      ],
+      "input": {
+        "employmentType": "employee",
+        "ordinaryWeeklyPayNzd": "811.05",
+        "averageWeeklyIncomeNzd": "0.00",
+        "kiwiSaverOptIn": "0"
+      },
+      "expected": {
+        "weeklyGrossPplCents": "81105",
+        "payableTotalPplCents": "2108730",
+        "irdKiwiSaverTotalCents": "0"
+      }
+    },
+    {
+      "id": "nz-04-emp-just-below-cap",
+      "origin": "independent-hand-calculation",
+      "kind": "golden",
+      "ruleVersion": "nz-ppl-2026-27",
+      "evaluationDate": "2026-07-15",
+      "sourceRefs": [
+        "PLEPA-1987-Part7A",
+        "IRD-PPL-2026",
+        "ACC-2001-s11"
+      ],
+      "derivation": [
+        "2026/27 employee 1 cent below cap ($811.04 × 26 = $21,087.04)"
+      ],
+      "input": {
+        "employmentType": "employee",
+        "ordinaryWeeklyPayNzd": "811.04",
+        "averageWeeklyIncomeNzd": "0.00",
+        "kiwiSaverOptIn": "0"
+      },
+      "expected": {
+        "weeklyGrossPplCents": "81104",
+        "payableTotalPplCents": "2108704"
+      }
+    },
+    {
+      "id": "nz-05-se-low-income-floor-2026",
+      "origin": "independent-hand-calculation",
+      "kind": "golden",
+      "ruleVersion": "nz-ppl-2026-27",
+      "evaluationDate": "2026-07-15",
+      "sourceRefs": [
+        "PLEPA-1987-Part7A",
+        "IRD-PPL-2026",
+        "ACC-2001-s11"
+      ],
+      "derivation": [
+        "2026/27 self-employed low net income ($5,200/12m = $100/wk) floored at $239.50/wk × 26w = $6,227.00"
+      ],
+      "input": {
+        "employmentType": "self_employed",
+        "netIncome12mNzd": "5200.00",
+        "netIncome6mNzd": "0.00",
+        "weeksWorkedIn52": "40",
+        "avgHoursTenths": "150",
+        "kiwiSaverOptIn": "0"
+      },
+      "expected": {
+        "eligiblePPL": true,
+        "weeklyGrossPplCents": "23950",
+        "payableTotalPplCents": "622700"
+      }
+    },
+    {
+      "id": "nz-06-se-business-loss-signed",
+      "origin": "independent-hand-calculation",
+      "kind": "golden",
+      "ruleVersion": "nz-ppl-2026-27",
+      "evaluationDate": "2026-07-15",
+      "sourceRefs": [
+        "PLEPA-1987-Part7A",
+        "IRD-PPL-2026",
+        "ACC-2001-s11"
+      ],
+      "derivation": [
+        "2026/27 self-employed business loss (-$5,000 / -$2,500) accepted & floored at $239.50/wk = $6,227.00; 3.5% KS = $217.95"
+      ],
+      "input": {
+        "employmentType": "self_employed",
+        "netIncome12mNzd": "-5000.00",
+        "netIncome6mNzd": "-2500.00",
+        "weeksWorkedIn52": "35",
+        "avgHoursTenths": "200",
+        "kiwiSaverOptIn": "1"
+      },
+      "expected": {
+        "eligiblePPL": true,
+        "weeklyGrossPplCents": "23950",
+        "payableTotalPplCents": "622700",
+        "irdKiwiSaverTotalCents": "21795"
+      }
+    },
+    {
+      "id": "nz-07-se-6m-beats-12m",
+      "origin": "independent-hand-calculation",
+      "kind": "golden",
+      "ruleVersion": "nz-ppl-2026-27",
+      "evaluationDate": "2026-07-15",
+      "sourceRefs": [
+        "PLEPA-1987-Part7A",
+        "IRD-PPL-2026",
+        "ACC-2001-s11"
+      ],
+      "derivation": [
+        "2026/27 self-employed 6m avg ($15,600/26 = $600/wk) beats 12m avg ($26,000/52 = $500/wk)"
+      ],
+      "input": {
+        "employmentType": "self_employed",
+        "netIncome12mNzd": "26000.00",
+        "netIncome6mNzd": "15600.00",
+        "kiwiSaverOptIn": "0"
+      },
+      "expected": {
+        "weeklyGrossPplCents": "60000",
+        "payableTotalPplCents": "1560000"
+      }
+    },
+    {
+      "id": "nz-08-se-12m-beats-6m",
+      "origin": "independent-hand-calculation",
+      "kind": "golden",
+      "ruleVersion": "nz-ppl-2026-27",
+      "evaluationDate": "2026-07-15",
+      "sourceRefs": [
+        "PLEPA-1987-Part7A",
+        "IRD-PPL-2026",
+        "ACC-2001-s11"
+      ],
+      "derivation": [
+        "2026/27 self-employed 12m avg ($36,400/52 = $700/wk) beats 6m avg ($13,000/26 = $500/wk)"
+      ],
+      "input": {
+        "employmentType": "self_employed",
+        "netIncome12mNzd": "36400.00",
+        "netIncome6mNzd": "13000.00",
+        "kiwiSaverOptIn": "0"
+      },
+      "expected": {
+        "weeklyGrossPplCents": "70000",
+        "payableTotalPplCents": "1820000"
+      }
+    },
+    {
+      "id": "nz-09-se-above-cap",
+      "origin": "independent-hand-calculation",
+      "kind": "golden",
+      "ruleVersion": "nz-ppl-2026-27",
+      "evaluationDate": "2026-07-15",
+      "sourceRefs": [
+        "PLEPA-1987-Part7A",
+        "IRD-PPL-2026",
+        "ACC-2001-s11"
+      ],
+      "derivation": [
+        "2026/27 self-employed high net income ($60,000/12m) capped at $811.05/wk"
+      ],
+      "input": {
+        "employmentType": "self_employed",
+        "netIncome12mNzd": "60000.00",
+        "netIncome6mNzd": "30000.00",
+        "kiwiSaverOptIn": "0"
+      },
+      "expected": {
+        "weeklyGrossPplCents": "81105",
+        "payableTotalPplCents": "2108730"
+      }
+    },
+    {
+      "id": "nz-10-se-half-up-rounding",
+      "origin": "independent-hand-calculation",
+      "kind": "golden",
+      "ruleVersion": "nz-ppl-2026-27",
+      "evaluationDate": "2026-07-15",
+      "sourceRefs": [
+        "PLEPA-1987-Part7A",
+        "IRD-PPL-2026",
+        "ACC-2001-s11"
+      ],
+      "derivation": [
+        "2026/27 self-employed $20,000/52 = $384.61538... -> HALF_UP $384.62/wk × 26w = $10,000.12"
+      ],
+      "input": {
+        "employmentType": "self_employed",
+        "netIncome12mNzd": "20000.00",
+        "netIncome6mNzd": "0.00",
+        "kiwiSaverOptIn": "0"
+      },
+      "expected": {
+        "weeklyGrossPplCents": "38462",
+        "payableTotalPplCents": "1000012"
+      }
+    },
+    {
+      "id": "nz-11-2026-q2-transitional-se-floor-ks35",
+      "origin": "independent-hand-calculation",
+      "kind": "golden",
+      "ruleVersion": "nz-ppl-2026-q2",
+      "evaluationDate": "2026-05-15",
+      "sourceRefs": [
+        "PLEPA-1987-Part7A",
+        "IRD-PPL-2026",
+        "ACC-2001-s11"
+      ],
+      "derivation": [
+        "2026-Q2 transitional (1 Apr–30 Jun 2026): SE floor $235.00/wk ($6,110) + 3.5% IRD KiwiSaver = $213.85"
+      ],
+      "input": {
+        "employmentType": "self_employed",
+        "netIncome12mNzd": "0.00",
+        "netIncome6mNzd": "0.00",
+        "weeksWorkedIn52": "30",
+        "avgHoursTenths": "120",
+        "kiwiSaverOptIn": "1"
+      },
+      "expected": {
+        "weeklyGrossPplCents": "23500",
+        "payableTotalPplCents": "611000",
+        "kiwiSaverMatchBps": "350",
+        "irdKiwiSaverTotalCents": "21385"
+      }
+    },
+    {
+      "id": "nz-12-2026-q2-transitional-emp-cap-ks35",
+      "origin": "independent-hand-calculation",
+      "kind": "golden",
+      "ruleVersion": "nz-ppl-2026-q2",
+      "evaluationDate": "2026-05-15",
+      "sourceRefs": [
+        "PLEPA-1987-Part7A",
+        "IRD-PPL-2026",
+        "ACC-2001-s11"
+      ],
+      "derivation": [
+        "2026-Q2 transitional employee cap $788.66/wk ($20,505.16) + 3.5% KS = $717.68"
+      ],
+      "input": {
+        "employmentType": "employee",
+        "ordinaryWeeklyPayNzd": "1200.00",
+        "kiwiSaverOptIn": "1"
+      },
+      "expected": {
+        "weeklyGrossPplCents": "78866",
+        "payableTotalPplCents": "2050516",
+        "irdKiwiSaverTotalCents": "71768"
+      }
+    },
+    {
+      "id": "nz-13-2025-26-pre-april-emp-cap-ks30",
+      "origin": "independent-hand-calculation",
+      "kind": "golden",
+      "ruleVersion": "nz-ppl-2025-26",
+      "evaluationDate": "2025-10-15",
+      "sourceRefs": [
+        "PLEPA-1987-Part7A",
+        "IRD-PPL-2026",
+        "ACC-2001-s11"
+      ],
+      "derivation": [
+        "2025/26 pre-April employee cap $788.66/wk ($20,505.16) + 3.0% KS = $615.15"
+      ],
+      "input": {
+        "employmentType": "employee",
+        "ordinaryWeeklyPayNzd": "1200.00",
+        "kiwiSaverOptIn": "1"
+      },
+      "expected": {
+        "weeklyGrossPplCents": "78866",
+        "payableTotalPplCents": "2050516",
+        "kiwiSaverMatchBps": "300",
+        "irdKiwiSaverTotalCents": "61515"
+      }
+    },
+    {
+      "id": "nz-14-2025-26-pre-april-se-floor-ks30",
+      "origin": "independent-hand-calculation",
+      "kind": "golden",
+      "ruleVersion": "nz-ppl-2025-26",
+      "evaluationDate": "2025-10-15",
+      "sourceRefs": [
+        "PLEPA-1987-Part7A",
+        "IRD-PPL-2026",
+        "ACC-2001-s11"
+      ],
+      "derivation": [
+        "2025/26 pre-April SE business loss (-$1,000) -> floor $235.00/wk ($6,110) + 3.0% KS = $183.30"
+      ],
+      "input": {
+        "employmentType": "self_employed",
+        "netIncome12mNzd": "-1000.00",
+        "netIncome6mNzd": "0.00",
+        "kiwiSaverOptIn": "1"
+      },
+      "expected": {
+        "weeklyGrossPplCents": "23500",
+        "payableTotalPplCents": "611000",
+        "irdKiwiSaverTotalCents": "18330"
+      }
+    },
+    {
+      "id": "nz-15-preterm-6w-day10-kit-exempt",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "nz-ppl-2026-27",
+      "evaluationDate": "2026-07-15",
+      "sourceRefs": [
+        "PLEPA-1987-Part7A",
+        "IRD-PPL-2026",
+        "ACC-2001-s11"
+      ],
+      "derivation": [
+        "2026/27 preterm 6w birth exempt from 28-day KIT ban (§71CE(4), §71DB(1)(b)): day-10 KIT legal, full $25,953.60"
+      ],
+      "input": {
+        "employmentType": "employee",
+        "ordinaryWeeklyPayNzd": "900.00",
+        "averageWeeklyIncomeNzd": "900.00",
+        "isPretermBirth": "1",
+        "pretermWeeks": "6",
+        "workedWithinFirst28Days": "1",
+        "kitMutuallyAgreed": "1",
+        "pretermKitHours": "18",
+        "standardKitHours": "64",
+        "kiwiSaverOptIn": "0"
+      },
+      "expected": {
+        "ban28DayBreached": false,
+        "pretermKitBreached": false,
+        "standardKitBreached": false,
+        "payablePretermCents": "486630",
+        "payableStandardCents": "2108730",
+        "payableTotalPplCents": "2595360",
+        "forfeitedTotalCents": "0"
+      }
+    },
+    {
+      "id": "nz-16-preterm-13w-max",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "nz-ppl-2026-27",
+      "evaluationDate": "2026-07-15",
+      "sourceRefs": [
+        "PLEPA-1987-Part7A",
+        "IRD-PPL-2026",
+        "ACC-2001-s11"
+      ],
+      "derivation": [
+        "2026/27 max 13w preterm + 26w standard = 39w × $811.05 = $31,630.95; max preterm KIT = 39h"
+      ],
+      "input": {
+        "employmentType": "employee",
+        "ordinaryWeeklyPayNzd": "1000.00",
+        "isPretermBirth": "1",
+        "pretermWeeks": "13",
+        "pretermKitHours": "39",
+        "kiwiSaverOptIn": "0"
+      },
+      "expected": {
+        "maxPretermKitHours": "39",
+        "pretermKitBreached": false,
+        "payablePretermCents": "1054365",
+        "payableStandardCents": "2108730",
+        "payableTotalPplCents": "3163095"
+      }
+    },
+    {
+      "id": "nz-17-preterm-kit-breach-preserves-std-26w",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "nz-ppl-2026-27",
+      "evaluationDate": "2026-07-15",
+      "sourceRefs": [
+        "PLEPA-1987-Part7A",
+        "IRD-PPL-2026",
+        "ACC-2001-s11"
+      ],
+      "derivation": [
+        "2026/27 preterm KIT 19h > 18h at wk 4 forfeits only remaining 3 preterm weeks; standard 26w ($21,087.30) PRESERVED (§71DB(4))"
+      ],
+      "input": {
+        "employmentType": "employee",
+        "ordinaryWeeklyPayNzd": "900.00",
+        "isPretermBirth": "1",
+        "pretermWeeks": "6",
+        "pretermKitHours": "19",
+        "pretermKitBreachWeek": "4",
+        "standardKitHours": "40",
+        "kiwiSaverOptIn": "0"
+      },
+      "expected": {
+        "pretermKitBreached": true,
+        "standardKitBreached": false,
+        "pretermForfeitedWeeks": "3",
+        "payablePretermWeeks": "3",
+        "payableStandardWeeks": "26",
+        "payablePretermCents": "243315",
+        "payableStandardCents": "2108730",
+        "payableTotalPplCents": "2352045",
+        "forfeitedPretermCents": "243315",
+        "forfeitedStandardCents": "0"
+      }
+    },
+    {
+      "id": "nz-18-fullterm-28day-ban-breach",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "nz-ppl-2026-27",
+      "evaluationDate": "2026-07-15",
+      "sourceRefs": [
+        "PLEPA-1987-Part7A",
+        "IRD-PPL-2026",
+        "ACC-2001-s11"
+      ],
+      "derivation": [
+        "2026/27 full-term birth paid work in first 28 days breaches §71CE(2)(b) -> $0 payable from wk 1"
+      ],
+      "input": {
+        "employmentType": "employee",
+        "ordinaryWeeklyPayNzd": "811.05",
+        "isPretermBirth": "0",
+        "workedWithinFirst28Days": "1",
+        "standardKitBreachWeek": "1",
+        "kiwiSaverOptIn": "0"
+      },
+      "expected": {
+        "ban28DayBreached": true,
+        "standardKitBreached": true,
+        "payableStandardWeeks": "0",
+        "payableTotalPplCents": "0",
+        "forfeitedTotalCents": "2108730"
+      }
+    },
+    {
+      "id": "nz-19-std-kit-65h-breach-wk15",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "nz-ppl-2026-27",
+      "evaluationDate": "2026-07-15",
+      "sourceRefs": [
+        "PLEPA-1987-Part7A",
+        "IRD-PPL-2026",
+        "ACC-2001-s11"
+      ],
+      "derivation": [
+        "2026/27 standard KIT 65h > 64h at wk 15 -> 14w payable ($11,354.70), 12w forfeited ($9,732.60)"
+      ],
+      "input": {
+        "employmentType": "employee",
+        "ordinaryWeeklyPayNzd": "811.05",
+        "standardKitHours": "65",
+        "standardKitBreachWeek": "15",
+        "kiwiSaverOptIn": "0"
+      },
+      "expected": {
+        "standardKitBreached": true,
+        "payableStandardWeeks": "14",
+        "standardForfeitedWeeks": "12",
+        "payableTotalPplCents": "1135470",
+        "forfeitedTotalCents": "973260"
+      }
+    },
+    {
+      "id": "nz-20-std-kit-64h-exact-ok",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "nz-ppl-2026-27",
+      "evaluationDate": "2026-07-15",
+      "sourceRefs": [
+        "PLEPA-1987-Part7A",
+        "IRD-PPL-2026",
+        "ACC-2001-s11"
+      ],
+      "derivation": [
+        "2026/27 standard KIT exact 64h limit -> compliant, full $21,087.30"
+      ],
+      "input": {
+        "employmentType": "employee",
+        "ordinaryWeeklyPayNzd": "811.05",
+        "standardKitHours": "64",
+        "kiwiSaverOptIn": "0"
+      },
+      "expected": {
+        "standardKitBreached": false,
+        "payableTotalPplCents": "2108730",
+        "forfeitedTotalCents": "0"
+      }
+    },
+    {
+      "id": "nz-21-unagreed-kit-std-breach",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "nz-ppl-2026-27",
+      "evaluationDate": "2026-07-15",
+      "sourceRefs": [
+        "PLEPA-1987-Part7A",
+        "IRD-PPL-2026",
+        "ACC-2001-s11"
+      ],
+      "derivation": [
+        "2026/27 unagreed KIT work (kitMutuallyAgreed=0, 4h at wk 10) -> 9w payable ($7,299.45), 17w forfeited"
+      ],
+      "input": {
+        "employmentType": "employee",
+        "ordinaryWeeklyPayNzd": "811.05",
+        "kitMutuallyAgreed": "0",
+        "standardKitHours": "4",
+        "standardKitBreachWeek": "10",
+        "kiwiSaverOptIn": "0"
+      },
+      "expected": {
+        "standardKitBreached": true,
+        "payableStandardWeeks": "9",
+        "payableTotalPplCents": "729945",
+        "forfeitedTotalCents": "1378785"
+      }
+    },
+    {
+      "id": "nz-22-unagreed-kit-0h-ok",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "nz-ppl-2026-27",
+      "evaluationDate": "2026-07-15",
+      "sourceRefs": [
+        "PLEPA-1987-Part7A",
+        "IRD-PPL-2026",
+        "ACC-2001-s11"
+      ],
+      "derivation": [
+        "2026/27 kitMutuallyAgreed=0 with 0 KIT hours -> no work done, compliant $21,087.30"
+      ],
+      "input": {
+        "employmentType": "employee",
+        "ordinaryWeeklyPayNzd": "811.05",
+        "kitMutuallyAgreed": "0",
+        "standardKitHours": "0",
+        "kiwiSaverOptIn": "0"
+      },
+      "expected": {
+        "standardKitBreached": false,
+        "payableTotalPplCents": "2108730"
+      }
+    },
+    {
+      "id": "nz-23-work-test-fail-25w",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "nz-ppl-2026-27",
+      "evaluationDate": "2026-07-15",
+      "sourceRefs": [
+        "PLEPA-1987-Part7A",
+        "IRD-PPL-2026",
+        "ACC-2001-s11"
+      ],
+      "derivation": [
+        "2026/27 work test fail (25 < 26 weeks) -> $0 PPL & $0 KS"
+      ],
+      "input": {
+        "employmentType": "employee",
+        "ordinaryWeeklyPayNzd": "1000.00",
+        "weeksWorkedIn52": "25",
+        "avgHoursTenths": "400",
+        "kiwiSaverOptIn": "1"
+      },
+      "expected": {
+        "eligiblePPL": false,
+        "weeklyGrossPplCents": "0",
+        "payableTotalPplCents": "0",
+        "irdKiwiSaverTotalCents": "0"
+      }
+    },
+    {
+      "id": "nz-24-work-test-fail-9_9h",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "nz-ppl-2026-27",
+      "evaluationDate": "2026-07-15",
+      "sourceRefs": [
+        "PLEPA-1987-Part7A",
+        "IRD-PPL-2026",
+        "ACC-2001-s11"
+      ],
+      "derivation": [
+        "2026/27 work test fail (9.9 < 10.0 avg hrs/wk) -> $0 PPL"
+      ],
+      "input": {
+        "employmentType": "employee",
+        "ordinaryWeeklyPayNzd": "1000.00",
+        "weeksWorkedIn52": "26",
+        "avgHoursTenths": "99",
+        "kiwiSaverOptIn": "1"
+      },
+      "expected": {
+        "eligiblePPL": false,
+        "payableTotalPplCents": "0"
+      }
+    },
+    {
+      "id": "nz-25-work-test-exact-26w-10h",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "nz-ppl-2026-27",
+      "evaluationDate": "2026-07-15",
+      "sourceRefs": [
+        "PLEPA-1987-Part7A",
+        "IRD-PPL-2026",
+        "ACC-2001-s11"
+      ],
+      "derivation": [
+        "2026/27 work test exact threshold (26w & 10.0 h/wk), $500/wk × 26w = $13,000.00"
+      ],
+      "input": {
+        "employmentType": "employee",
+        "ordinaryWeeklyPayNzd": "500.00",
+        "averageWeeklyIncomeNzd": "500.00",
+        "weeksWorkedIn52": "26",
+        "avgHoursTenths": "100",
+        "kiwiSaverOptIn": "0"
+      },
+      "expected": {
+        "eligiblePPL": true,
+        "weeklyGrossPplCents": "50000",
+        "payableTotalPplCents": "1300000"
+      }
+    },
+    {
+      "id": "nz-26-employer-topup-12w-100pct",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "nz-ppl-2026-27",
+      "evaluationDate": "2026-07-15",
+      "sourceRefs": [
+        "PLEPA-1987-Part7A",
+        "IRD-PPL-2026",
+        "ACC-2001-s11"
+      ],
+      "derivation": [
+        "2026/27 employee $1,200/wk + 12w optional employer top-up to 100% ($4,667.40) -> combined $25,754.70"
+      ],
+      "input": {
+        "employmentType": "employee",
+        "ordinaryWeeklyPayNzd": "1200.00",
+        "employerTopUpWeeks": "12",
+        "employerTopUpTargetPct": "100",
+        "kiwiSaverOptIn": "0"
+      },
+      "expected": {
+        "payableTotalPplCents": "2108730",
+        "employerTopUpTotalCents": "466740",
+        "combinedWithEmployerCents": "2575470"
+      }
+    },
+    {
+      "id": "nz-27-employer-topup-below-ppl-0",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "nz-ppl-2026-27",
+      "evaluationDate": "2026-07-15",
+      "sourceRefs": [
+        "PLEPA-1987-Part7A",
+        "IRD-PPL-2026",
+        "ACC-2001-s11"
+      ],
+      "derivation": [
+        "2026/27 employer top-up target below PPL ($480 < $600) -> $0 top-up, combined $15,600.00"
+      ],
+      "input": {
+        "employmentType": "employee",
+        "ordinaryWeeklyPayNzd": "600.00",
+        "averageWeeklyIncomeNzd": "600.00",
+        "employerTopUpWeeks": "10",
+        "employerTopUpTargetPct": "80",
+        "kiwiSaverOptIn": "0"
+      },
+      "expected": {
+        "employerTopUpTotalCents": "0",
+        "combinedWithEmployerCents": "1560000"
+      }
+    },
+    {
+      "id": "nz-28-partial-14w-leave-boundary",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "nz-ppl-2026-27",
+      "evaluationDate": "2026-07-15",
+      "sourceRefs": [
+        "PLEPA-1987-Part7A",
+        "IRD-PPL-2026",
+        "ACC-2001-s11"
+      ],
+      "derivation": [
+        "2026/27 partial 14w standard PPL ($11,354.70) + 3.5% KS = $397.41"
+      ],
+      "input": {
+        "employmentType": "employee",
+        "ordinaryWeeklyPayNzd": "1000.00",
+        "standardWeeks": "14",
+        "kiwiSaverOptIn": "1"
+      },
+      "expected": {
+        "payableTotalPplCents": "1135470",
+        "irdKiwiSaverTotalCents": "39741"
+      }
+    }
+  ],
+  "r230Probes": {
+    "amount": {
+      "digits": 2,
+      "decimal": ".",
+      "group": ",",
+      "allowGrouping": false,
+      "signed": false,
+      "min": "0",
+      "max": "50000000",
+      "empty": null,
+      "zero": 0,
+      "grouped": [
+        "1,200.00",
+        null
+      ],
+      "extra": [
+        [
+          "811.05",
+          81105
+        ],
+        [
+          "239.50",
+          23950
+        ],
+        [
+          "-1.00",
+          null
+        ],
+        [
+          "12.345",
+          null
+        ],
+        [
+          "abc",
+          null
+        ]
+      ],
+      "basis": "PLEPA 1987 §71M: Employee weekly earnings input accepts non-negative NZD 0.00..500,000.00 with 2 decimals"
+    },
+    "fields": {
+      "ordinaryPayInvalid": {
+        "field": "ordinaryWeeklyPayNzd",
+        "outputId": "payableTotalPplCents",
+        "evaluationDate": "2026-07-15",
+        "valid": [
+          "1200.00",
+          2108730
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "-10",
+            null
+          ],
+          [
+            "abc",
+            null
+          ],
+          [
+            "99999999.00",
+            null
+          ],
+          [
+            "100.123",
+            null
+          ]
+        ],
+        "basis": "PLEPA 1987 §71M(1)(a): Ordinary weekly pay accepts 0.00..500,000.00 NZD"
+      },
+      "avgIncomeInvalid": {
+        "field": "averageWeeklyIncomeNzd",
+        "outputId": "payableTotalPplCents",
+        "evaluationDate": "2026-07-15",
+        "valid": [
+          "1150.00",
+          2108730
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "-5",
+            null
+          ],
+          [
+            "xyz",
+            null
+          ],
+          [
+            "99999999.00",
+            null
+          ]
+        ],
+        "basis": "PLEPA 1987 §71M(1)(a): Highest 26-week average weekly income accepts 0.00..500,000.00 NZD"
+      },
+      "seNet12mInvalid": {
+        "field": "netIncome12mNzd",
+        "outputId": "payableTotalPplCents",
+        "evaluationDate": "2026-07-15",
+        "valid": [
+          "-5000.00",
+          2108730
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "abc",
+            null
+          ],
+          [
+            "99999999.00",
+            null
+          ],
+          [
+            "-99999999.00",
+            null
+          ],
+          [
+            "100.999",
+            null
+          ]
+        ],
+        "basis": "PLEPA 1987 §71M(1A)(b)(ii): Signed 12-month self-employed net income accepts -5,000,000.00..5,000,000.00 NZD"
+      },
+      "weeksWorkedInvalid": {
+        "field": "weeksWorkedIn52",
+        "outputId": "payableTotalPplCents",
+        "evaluationDate": "2026-07-15",
+        "valid": [
+          "52",
+          2108730
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "-1",
+            null
+          ],
+          [
+            "53",
+            null
+          ],
+          [
+            "26.5",
+            null
+          ],
+          [
+            "abc",
+            null
+          ]
+        ],
+        "basis": "PLEPA 1987 §71CA: Qualifying weeks worked in 52w accepts integer 0..52"
+      },
+      "standardWeeksInvalid": {
+        "field": "standardWeeks",
+        "outputId": "payableTotalPplCents",
+        "evaluationDate": "2026-07-15",
+        "valid": [
+          "26",
+          2108730
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "0",
+            null
+          ],
+          [
+            "-1",
+            null
+          ],
+          [
+            "27",
+            null
+          ],
+          [
+            "10.5",
+            null
+          ]
+        ],
+        "basis": "PLEPA 1987 §71L(1)(a): Standard PPL duration accepts integer 1..26 weeks"
+      },
+      "pretermWeeksInvalid": {
+        "field": "pretermWeeks",
+        "outputId": "payableTotalPplCents",
+        "evaluationDate": "2026-07-15",
+        "valid": [
+          "0",
+          2108730
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "-1",
+            null
+          ],
+          [
+            "14",
+            null
+          ],
+          [
+            "3.5",
+            null
+          ]
+        ],
+        "basis": "PLEPA 1987 §71DA: Preterm baby payment duration accepts integer 0..13 weeks"
+      },
+      "stdKitHoursInvalid": {
+        "field": "standardKitHours",
+        "outputId": "payableTotalPplCents",
+        "evaluationDate": "2026-07-15",
+        "valid": [
+          "0",
+          2108730
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "-1",
+            null
+          ],
+          [
+            "201",
+            null
+          ],
+          [
+            "12.5",
+            null
+          ]
+        ],
+        "basis": "PLEPA 1987 §71CE: Standard PPL KIT hours accepts integer 0..200"
+      }
+    },
+    "boundaries": {
+      "workTestWeeksBoundary": {
+        "field": "weeksWorkedIn52",
+        "outputId": "payableTotalPplCents",
+        "evaluationDate": "2026-07-15",
+        "before": [
+          "25",
+          0
+        ],
+        "at": [
+          "26",
+          2108730
+        ],
+        "after": [
+          "27",
+          2108730
+        ],
+        "basis": "PLEPA 1987 §71CA: 26 of 52 weeks qualifying work test cliff"
+      },
+      "workTestHoursBoundary": {
+        "field": "avgHoursTenths",
+        "outputId": "payableTotalPplCents",
+        "evaluationDate": "2026-07-15",
+        "before": [
+          "99",
+          0
+        ],
+        "at": [
+          "100",
+          2108730
+        ],
+        "after": [
+          "101",
+          2108730
+        ],
+        "basis": "PLEPA 1987 §71CA: 10.0 hours/week (100 tenths) qualifying work test cliff"
+      },
+      "empCapBoundary2026": {
+        "field": "ordinaryWeeklyPayNzd",
+        "outputId": "weeklyGrossPplCents",
+        "evaluationDate": "2026-07-15",
+        "before": [
+          {
+            "ordinaryWeeklyPayNzd": "811.04",
+            "averageWeeklyIncomeNzd": "0.00"
+          },
+          81104
+        ],
+        "at": [
+          {
+            "ordinaryWeeklyPayNzd": "811.05",
+            "averageWeeklyIncomeNzd": "0.00"
+          },
+          81105
+        ],
+        "after": [
+          {
+            "ordinaryWeeklyPayNzd": "811.06",
+            "averageWeeklyIncomeNzd": "0.00"
+          },
+          81105
+        ],
+        "basis": "IRD 2026/27 PPL maximum weekly gross cap NZ.05 eff. 2026-07-01"
+      },
+      "kit64hBoundary": {
+        "field": "standardKitHours",
+        "outputId": "payableTotalPplCents",
+        "evaluationDate": "2026-07-15",
+        "before": [
+          {
+            "standardKitHours": "63",
+            "standardKitBreachWeek": "15"
+          },
+          2108730
+        ],
+        "at": [
+          {
+            "standardKitHours": "64",
+            "standardKitBreachWeek": "15"
+          },
+          2108730
+        ],
+        "after": [
+          {
+            "standardKitHours": "65",
+            "standardKitBreachWeek": "15"
+          },
+          1135470
+        ],
+        "basis": "PLEPA 1987 §71CE: 64-hour standard KIT cap boundary (breach at wk 15 leaves 14w payable)"
+      },
+      "pretermKit18hBoundary": {
+        "field": "pretermKitHours",
+        "outputId": "payableTotalPplCents",
+        "evaluationDate": "2026-07-15",
+        "before": [
+          {
+            "isPretermBirth": "1",
+            "pretermWeeks": "6",
+            "pretermKitHours": "17",
+            "pretermKitBreachWeek": "4"
+          },
+          2595360
+        ],
+        "at": [
+          {
+            "isPretermBirth": "1",
+            "pretermWeeks": "6",
+            "pretermKitHours": "18",
+            "pretermKitBreachWeek": "4"
+          },
+          2595360
+        ],
+        "after": [
+          {
+            "isPretermBirth": "1",
+            "pretermWeeks": "6",
+            "pretermKitHours": "19",
+            "pretermKitBreachWeek": "4"
+          },
+          2352045
+        ],
+        "basis": "PLEPA 1987 §71DB(4): Preterm KIT 3h × 6w = 18h cap boundary; 19h at wk 4 preserves standard 26w PPL"
+      },
+      "dateTransitionApril2026": {
+        "field": "evaluationDate",
+        "outputId": "irdKiwiSaverTotalCents",
+        "before": [
+          {
+            "evaluationDate": "2026-03-31",
+            "kiwiSaverOptIn": "1"
+          },
+          61515
+        ],
+        "at": [
+          {
+            "evaluationDate": "2026-04-01",
+            "kiwiSaverOptIn": "1"
+          },
+          71768
+        ],
+        "after": [
+          {
+            "evaluationDate": "2026-04-02",
+            "kiwiSaverOptIn": "1"
+          },
+          71768
+        ],
+        "basis": "IRD KiwiSaver on PPL: employer-equivalent matching rises from 3.0% to 3.5% on 2026-04-01"
+      },
+      "dateTransitionJuly2026": {
+        "field": "evaluationDate",
+        "outputId": "weeklyGrossPplCents",
+        "before": [
+          {
+            "evaluationDate": "2026-06-30"
+          },
+          78866
+        ],
+        "at": [
+          {
+            "evaluationDate": "2026-07-01"
+          },
+          81105
+        ],
+        "after": [
+          {
+            "evaluationDate": "2026-07-02"
+          },
+          81105
+        ],
+        "basis": "IRD annual 1 July indexation: PPL max weekly rate rises from .66 to .05 on 2026-07-01"
+      }
+    }
+  }
+}

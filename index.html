@@ -1,0 +1,381 @@
+<!doctype html>
+<html lang="en" data-region="NZ">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="author" content="TaiOne">
+  <meta name="theme-color" content="#f5f3ee">
+  <meta name="description" content="New Zealand 2026/27, 2026-Q2 &amp; 2025/26 Paid Parental Leave (PPL $811.05/wk from 1 Jul 2026, self-employed floor $239.50/wk), Preterm Baby Payments (up to 13w), Keeping in Touch (64h + 3h/preterm wk) &amp; 3.5% IRD KiwiSaver calculator — 100% offline.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="New Zealand Paid Parental Leave Calculator (2026/27)">
+  <meta property="og:description" content="Exact BigInt NZ 2026/27 PPL ($811.05/wk max, $239.50/wk self-employed floor, 3.5% IRD KiwiSaver) vs 2026-Q2 &amp; 2025/26 with Preterm Baby Payments, 64h KIT compliance &amp; signed business loss support offline.">
+  <title>NZ Paid Parental Leave</title>
+  <!-- web:head -->
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icons/app-192.png">
+  <link rel="apple-touch-icon" href="./icons/app-180.png">
+  <link rel="stylesheet" href="./style.css">
+  <script defer src="./version.js"></script>
+  <script defer src="./locales.js"></script>
+  <script defer src="./calc-kit.js"></script>
+  <script defer src="./calc-descriptor.js"></script>
+  <script defer src="./calc.js"></script>
+  <script defer src="./app.js"></script>
+  <script defer src="./site.js"></script>
+  <script defer src="./download.js"></script>
+  <script defer src="./versions.js"></script>
+  <!-- /web:head -->
+</head>
+<body>
+  <main data-region="NZ">
+    <header class="topbar">
+      <div class="brand">
+        <div class="title-row">
+          <svg class="brand-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c-3.5 2-6 5.5-6 9.5 0 3 2 5.5 6 8.5 4-3 6-5.5 6-8.5C18 8.5 15.5 5 12 3Z"/><path d="M12 8v9"/></svg>
+          <strong id="appTitle" data-text="appTitle">NZ Paid Parental Leave</strong>
+          <span id="regionBadge" class="region-pill" dir="ltr" data-text="regionBadge">NZ · 2026/27</span>
+        </div>
+        <span class="ver-wrap" dir="ltr">
+          <small id="version"></small>
+          <small class="beta-tag">· Beta</small>
+          <small class="byline">by TaiOne</small>
+        </span>
+      </div>
+      <div class="top-actions">
+        <button id="undoStepBtn" type="button" class="icon-btn" aria-label="Undo" disabled>↶</button>
+        <button id="redoStepBtn" type="button" class="icon-btn" aria-label="Redo" disabled>↷</button>
+        <button id="share" type="button" class="icon-btn" aria-label="Share app link">↗</button>
+        <button id="help" type="button" class="icon-btn" aria-label="Help &amp; settings" aria-haspopup="dialog">?</button>
+      </div>
+    </header>
+
+    <div id="lawReview" class="law-banner" role="status" hidden>
+      <span data-text="lawReviewText">NZ 2026/27 PPL ($811.05/wk max, $239.50/wk self-employed floor from 1 Jul 2026; 3.5% IRD KiwiSaver from 1 Apr 2026). Verify 2027/28 rates on ird.govt.nz.</span>
+    </div>
+
+    <div id="storageBanner" class="storage-banner" role="status" hidden>
+      <span data-text="storageRecoveryMsg">Saved settings used a newer or unreadable format. Running on safe defaults.</span>
+      <button id="recoverStorageBtn" type="button" class="btn-ghost" data-text="storageRecoverBtn">Reset saved data</button>
+    </div>
+
+    <div id="errorBanner" class="storage-banner" role="alert" hidden>
+      <span data-text="errorRecovery">Unexpected error. Reset inputs or reload the page.</span>
+      <button id="errorReset" type="button" class="btn-ghost" data-text="reset">Reset</button>
+    </div>
+
+    <nav class="mobile-tabs" aria-label="Sections">
+      <button type="button" class="tab-btn is-active" data-tab="result" data-text="tabResult">Result</button>
+      <button type="button" class="tab-btn" data-tab="input" data-text="tabInput">Inputs</button>
+      <button type="button" class="tab-btn" data-tab="detail" data-text="tabDetail">Details</button>
+    </nav>
+
+    <div class="workbench-grid" data-active-tab="result">
+      <section class="card hero-card" data-panel="result" aria-live="polite">
+        <div class="hero-head">
+          <span id="heroLabelOut" class="label" data-text="heroLabel">Payable Gross Paid Parental Leave (Statutory PPL)</span>
+          <span id="statusPill" class="status-pill" data-status="ok">Eligible for PPL</span>
+        </div>
+
+        <div class="hero-metric">
+          <output id="heroTotalOut" dir="ltr">NZ$21,087.30</output>
+          <span id="heroSubOut" class="sub-metric num" dir="ltr">26w × NZ$811.05/wk · Fortnightly NZ$1,622.10</span>
+        </div>
+
+        <div class="compare-bars" aria-hidden="true">
+          <div class="bar-row">
+            <span class="bar-label" data-text="barStdLabel">Standard PPL</span>
+            <div class="bar-track"><span id="barStdFill" class="bar-fill is-winner" style="width:100%"></span></div>
+            <strong id="barStdVal" class="bar-val num accent-text" dir="ltr">NZ$21,087.30</strong>
+          </div>
+          <div class="bar-row">
+            <span class="bar-label" data-text="barPretermLabel">Preterm PPL</span>
+            <div class="bar-track"><span id="barPretermFill" class="bar-fill is-info" style="width:0%"></span></div>
+            <strong id="barPretermVal" class="bar-val num" dir="ltr">NZ$0.00</strong>
+          </div>
+          <div class="bar-row">
+            <span class="bar-label" data-text="barEmpTopUpLabel">Emp. Top-Up</span>
+            <div class="bar-track"><span id="barTopUpFill" class="bar-fill is-warn" style="width:0%"></span></div>
+            <strong id="barTopUpVal" class="bar-val num" dir="ltr">NZ$0.00</strong>
+          </div>
+          <div class="bar-row">
+            <span class="bar-label" data-text="barKsLabel">IRD KiwiSaver</span>
+            <div class="bar-track"><span id="barKsFill" class="bar-fill is-net" style="width:4%"></span></div>
+            <strong id="barKsVal" class="bar-val num" dir="ltr">NZ$738.06</strong>
+          </div>
+        </div>
+
+        <div class="hero-foot-grid">
+          <div class="foot-cell">
+            <span class="muted" data-text="kpiWeeklyLabel">Weekly Gross PPL</span>
+            <strong id="weeklyOut" class="num accent-text" dir="ltr">NZ$811.05</strong>
+            <small id="weeklySub" class="cell-sub num" dir="ltr">Capped at NZ$811.05/wk</small>
+          </div>
+          <div class="foot-cell">
+            <span class="muted" data-text="kpiFortnightLabel">Fortnightly (IRD Pay)</span>
+            <strong id="fortnightOut" class="num accent-text" dir="ltr">NZ$1,622.10</strong>
+            <small id="fortnightSub" class="cell-sub num" dir="ltr">PAYE taxable · ACC exempt</small>
+          </div>
+          <div class="foot-cell">
+            <span class="muted" data-text="kpiKsLabel">IRD KiwiSaver Match</span>
+            <strong id="ksOut" class="num" dir="ltr">NZ$738.06</strong>
+            <small id="ksSub" class="cell-sub num" dir="ltr">3.5% optional IRD match</small>
+          </div>
+          <div class="foot-cell">
+            <span class="muted" data-text="kpiKitLabel">KIT Compliance</span>
+            <strong id="kitOut" class="num" dir="ltr">0 / 64h</strong>
+            <small id="kitSub" class="cell-sub num" dir="ltr">Compliant · NZ$0.00 forfeited</small>
+          </div>
+        </div>
+
+        <div class="compare-box" data-panel="detail">
+          <div class="compare-head">
+            <strong data-text="compareTitle">Statutory Schedule, KIT &amp; Policy Breakdown</strong>
+            <span class="trace-tag"><span data-text="traceLabel">Active Rule</span>: <code id="traceRuleVal" dir="ltr">—</code></span>
+          </div>
+          <table class="detail-table">
+            <tbody>
+              <tr>
+                <td>Work Test (§2BA / §71CA)</td>
+                <td id="workTestOut" class="num" dir="ltr">52 / 52w · 40.0 h/wk · Qualified</td>
+              </tr>
+              <tr>
+                <td>Preterm &amp; Standard Schedule</td>
+                <td id="scheduleOut" class="num" dir="ltr">0w preterm · 26w standard · 26w total</td>
+              </tr>
+              <tr>
+                <td>KIT &amp; 28-Day Postnatal Rule</td>
+                <td id="kitDetailOut" class="num" dir="ltr">Full-term · 28-day ban active · 0/64h std</td>
+              </tr>
+              <tr>
+                <td>2025/26 vs 2026/27 Indexation</td>
+                <td id="periodDeltaOut" class="num" dir="ltr">+NZ$582.14 (+NZ$22.39/wk vs 2025/26)</td>
+              </tr>
+            </tbody>
+          </table>
+          <p id="validationMsg" class="validation-msg" role="alert" hidden></p>
+          <p id="policyNotice" class="policy-notice" role="status" hidden></p>
+        </div>
+
+        <div class="action-bar">
+          <button id="copySummaryBtn" type="button" class="btn-primary" data-text="copySummary">Copy Summary</button>
+          <button id="exportCsvBtn" type="button" class="btn-secondary" data-text="exportCsv">Export CSV</button>
+          <button id="printBtn" type="button" class="btn-secondary" data-text="printBtn">Print A4</button>
+          <button id="shareBtn" type="button" class="btn-secondary" data-text="shareBtn">Share</button>
+          <button id="shareIncludeScenarioBtn" type="button" class="chip-toggle" aria-pressed="false" data-text="shareIncludeLabel">Include scenario</button>
+        </div>
+      </section>
+
+      <section class="card input-card" data-panel="input">
+        <div class="section-head">
+          <strong data-text="inputsTitle">Earnings, Work Test, Preterm &amp; KIT</strong>
+          <button id="resetBtn" type="button" class="btn-link" data-text="reset">Reset</button>
+        </div>
+
+        <div class="preset-row" role="group" aria-label="Quick Scenarios">
+          <button id="presetEmpCapBtn" type="button" class="chip-btn is-active" data-text="presetEmpCap">Employee Cap $1,200/wk</button>
+          <button id="presetPartTimeBtn" type="button" class="chip-btn" data-text="presetPartTime">Part-Time $210/wk</button>
+          <button id="presetSeLossBtn" type="button" class="chip-btn" data-text="presetSeLoss">Self-Emp Loss Floor</button>
+          <button id="presetPretermBtn" type="button" class="chip-btn" data-text="presetPreterm">Preterm 6w + Day-10 KIT</button>
+        </div>
+
+        <div class="form-grid">
+          <label class="field span-2">
+            <span data-text="ratePeriodLabel">Statutory Rate Period</span>
+            <select id="ratePeriodIn">
+              <option value="2026/27" selected data-text="ratePeriod2026">2026/27 (1 Jul 2026–30 Jun 2027 · Max $811.05 · 3.5% KS)</option>
+              <option value="2026-Q2" data-text="ratePeriod2026Q2">2026-Q2 Transitional (1 Apr–30 Jun 2026 · Max $788.66 · 3.5% KS)</option>
+              <option value="2025/26" data-text="ratePeriod2025">2025/26 (1 Jul 2025–31 Mar 2026 · Max $788.66 · 3.0% KS)</option>
+            </select>
+          </label>
+
+          <label class="field">
+            <span data-text="empTypeLabel">Work Status</span>
+            <select id="employmentTypeIn">
+              <option value="employee" selected data-text="empEmployee">Employee (no statutory floor)</option>
+              <option value="self_employed" data-text="empSelfEmployed">Self-Employed ($239.50 / $235.00 floor)</option>
+            </select>
+          </label>
+
+          <label class="field">
+            <span data-text="ksOptInLabel">Optional IRD KiwiSaver Matching on PPL</span>
+            <select id="kiwiSaverOptInIn">
+              <option value="1" selected data-text="ksYes">Opted In (3.5% / 3.0%)</option>
+              <option value="0" data-text="ksNo">Not Opted In ($0.00)</option>
+            </select>
+          </label>
+
+          <label class="field" id="ordPayField">
+            <span data-text="ordPayLabel">Ordinary Weekly Pay (NZ$/wk)</span>
+            <input id="ordinaryWeeklyPayIn" type="text" inputmode="decimal" autocomplete="off" value="1200.00" dir="ltr">
+          </label>
+
+          <label class="field" id="avgPayField">
+            <span data-text="avgPayLabel">Highest 26-Week Average (NZ$/wk)</span>
+            <input id="averageWeeklyIncomeIn" type="text" inputmode="decimal" autocomplete="off" value="1150.00" dir="ltr">
+          </label>
+
+          <label class="field" id="se12mField" hidden>
+            <span data-text="se12mLabel">12-Month Net Business Income (NZ$, − for loss)</span>
+            <input id="netIncome12mIn" type="text" inputmode="text" autocomplete="off" value="45000.00" dir="ltr">
+          </label>
+
+          <label class="field" id="se6mField" hidden>
+            <span data-text="se6mLabel">6-Month Net Business Income (NZ$, − for loss)</span>
+            <input id="netIncome6mIn" type="text" inputmode="text" autocomplete="off" value="22500.00" dir="ltr">
+          </label>
+
+          <label class="field">
+            <span data-text="weeksWorkedLabel">Qualifying Weeks Worked in 52w (0–52)</span>
+            <input id="weeksWorkedIn" type="text" inputmode="numeric" autocomplete="off" value="52" dir="ltr">
+          </label>
+
+          <label class="field">
+            <span data-text="avgHoursLabel">Avg Hours/Wk Across Best 26 of 52 Weeks</span>
+            <input id="avgHoursIn" type="text" inputmode="decimal" autocomplete="off" value="40.0" dir="ltr">
+          </label>
+
+          <label class="field">
+            <span data-text="stdWeeksLabel">Standard PPL Weeks (1–26)</span>
+            <input id="standardWeeksIn" type="text" inputmode="numeric" autocomplete="off" value="26" dir="ltr">
+          </label>
+        </div>
+
+        <details id="pretermDetails" class="sub-panel">
+          <summary data-text="pretermSectionTitle">Preterm Baby Payments (§71DA · Up to 13 Weeks)</summary>
+          <div class="form-grid sub-grid">
+            <label class="field">
+              <span data-text="isPretermLabel">Born Live Preterm (≤ Day 252 / End of Wk 36)?</span>
+              <select id="isPretermBirthIn">
+                <option value="0" selected data-text="pretermNo">No — Full-term birth</option>
+                <option value="1" data-text="pretermYes">Yes — Preterm (exempt from 28-day KIT ban)</option>
+              </select>
+            </label>
+            <label class="field">
+              <span data-text="pretermWeeksLabel">Whole Preterm Payment Weeks (0–13)</span>
+              <input id="pretermWeeksIn" type="text" inputmode="numeric" autocomplete="off" value="0" dir="ltr">
+            </label>
+          </div>
+        </details>
+
+        <details id="kitDetails" class="sub-panel">
+          <summary data-text="kitSectionTitle">Keeping in Touch (KIT) Hours (§71CE &amp; §71DB · Employees)</summary>
+          <div class="form-grid sub-grid">
+            <label class="field">
+              <span data-text="worked28Label">Paid Work in First 28 Days Post-Birth?</span>
+              <select id="workedWithinFirst28DaysIn">
+                <option value="0" selected data-text="worked28No">No</option>
+                <option value="1" data-text="worked28Yes">Yes (exempt if preterm; forfeits if full-term)</option>
+              </select>
+            </label>
+            <label class="field">
+              <span data-text="kitAgreedLabel">Mutually Agreed with Employer?</span>
+              <select id="kitMutuallyAgreedIn">
+                <option value="1" selected data-text="kitAgreedYes">Yes — Mutual agreement (multi-employer combined)</option>
+                <option value="0" data-text="kitAgreedNo">No — Unagreed work (deemed return to work)</option>
+              </select>
+            </label>
+            <label class="field">
+              <span data-text="pretermKitHoursLabel">Preterm KIT Hours Used (max 3h × preterm wks)</span>
+              <input id="pretermKitHoursIn" type="text" inputmode="numeric" autocomplete="off" value="0" dir="ltr">
+            </label>
+            <label class="field">
+              <span data-text="pretermBreachWeekLabel">Preterm KIT Breach Week (whole-week est.)</span>
+              <input id="pretermKitBreachWeekIn" type="text" inputmode="numeric" autocomplete="off" value="1" dir="ltr">
+            </label>
+            <label class="field">
+              <span data-text="stdKitHoursLabel">Standard PPL KIT Hours Used (max 64h)</span>
+              <input id="standardKitHoursIn" type="text" inputmode="numeric" autocomplete="off" value="0" dir="ltr">
+            </label>
+            <label class="field">
+              <span data-text="stdBreachWeekLabel">Standard KIT Breach Week (whole-week est.)</span>
+              <input id="standardKitBreachWeekIn" type="text" inputmode="numeric" autocomplete="off" value="1" dir="ltr">
+            </label>
+          </div>
+        </details>
+
+        <details id="topUpDetails" class="sub-panel">
+          <summary data-text="topUpSectionTitle">Employer Top-Up Policy (Optional · Non-Statutory)</summary>
+          <div class="form-grid sub-grid">
+            <label class="field">
+              <span data-text="topUpWeeksLabel">Employer Top-Up Weeks (0–26)</span>
+              <input id="employerTopUpWeeksIn" type="text" inputmode="numeric" autocomplete="off" value="0" dir="ltr">
+            </label>
+            <label class="field">
+              <span data-text="topUpPctLabel">Target % of Ordinary Weekly Pay (0–100%)</span>
+              <input id="employerTopUpTargetPctIn" type="text" inputmode="numeric" autocomplete="off" value="100" dir="ltr">
+            </label>
+          </div>
+        </details>
+
+        <p class="legal-note" data-text="legalNote">Gross statutory PPL before PAYE income tax &amp; Student Loan (SL); ACC earners’ levy is NOT deducted (ACC Act 2001 §11(1)(aa)). KIT breach forfeiture is a whole-week scenario estimate (actual IRD cessation under §71CE(3)/§71L runs from return-to-work date). Employer top-up is non-statutory.</p>
+      </section>
+    </div>
+  </main>
+
+  <dialog id="helpDialog" class="help-dialog">
+    <div class="dialog-head">
+      <strong data-text="helpTitle">Help, Sources &amp; Privacy Settings</strong>
+      <button id="closeHelpBtn" type="button" class="icon-btn" aria-label="Close">×</button>
+    </div>
+    <div class="dialog-body">
+      <section class="pref-row">
+        <label class="field">
+          <span>Language</span>
+          <select id="language">
+            <option value="en">English (NZ)</option>
+            <option value="zh-TW">繁體中文</option>
+          </select>
+        </label>
+      </section>
+
+      <section>
+        <h3 data-text="sourcesHeading">Official New Zealand Primary Sources</h3>
+        <p data-text="sourcesBody">Parental Leave and Employment Protection Act 1987 (§2BA(4)–(6), §71CA–71CB work test; §71CE 64h KIT &amp; 28-day ban with preterm exemption; §71DA–71DB up to 13w preterm payments &amp; separate preterm KIT forfeiture preserving standard 26w PPL; §71L(1)(a) 26w max; §71M(1)–(1A)(b)(ii) &amp; §71N(4) rates &amp; self-employed floor); Accident Compensation Act 2001 §11(1)(aa) (ACC levy exempt); IRD Paid Parental Leave &amp; KiwiSaver guidance; Employment NZ Minimum Wage Rates ($23.50/hr 1 Apr 2025; $23.95/hr 1 Apr 2026).</p>
+      </section>
+
+      <section>
+        <h3 data-text="assumptionsHeading">Statutory Rules &amp; Disclosures</h3>
+        <p data-text="assumptionsBody">Signed self-employed net income accepts business losses (e.g. -5000.00) and floors weekly PPL at $239.50 (2026/27) or $235.00 (2025/26 &amp; 2026-Q2). Employees have no statutory minimum floor. Preterm births (gestation day ≤ 252 / EDD − 28 days inclusive) are exempt from the 28-day KIT ban (§71CE(4), §71DB(1)(b)), and exceeding preterm KIT forfeits only remaining preterm weeks while preserving standard 26w PPL (§71DB(4)(a)–(c)). KIT breach calculations are whole-week scenario estimates.</p>
+      </section>
+
+      <section class="pref-row">
+        <span data-text="saveLocalLabel">Save inputs on this device (off by default)</span>
+        <div class="pref-btns">
+          <button id="saveLocalBtn" type="button" class="chip-toggle" aria-pressed="false" data-text="saveLocalBtn">Save on this device</button>
+          <button id="clearSavedBtn" type="button" class="btn-secondary" data-text="clearSavedBtn">Clear saved data</button>
+        </div>
+      </section>
+
+      <!-- web:install -->
+      <section class="web-only-box">
+        <h3 data-text="updates">Updates &amp; Offline</h3>
+        <button id="update" type="button" class="btn-secondary" hidden data-text="updateBtn">Update app</button>
+        <p data-text="browserUpdates">The app checks for updates when online.</p>
+        <p id="updateStatus" class="muted" role="status"></p>
+        <a id="offline" class="btn-secondary" href="./offline.html" download="nz-parental-pay-offline.html" data-text="downloadOffline">Download offline HTML</a>
+        <p data-text="downloadHelp">Save a single self-contained HTML file that works offline.</p>
+        <div id="versions" hidden>
+          <p id="versionNotice"></p>
+          <p id="activeVersion"></p>
+          <ul id="pastVersions"></ul>
+          <a id="allVersions" href="./history/">All versions</a>
+        </div>
+      </section>
+      <!-- /web:install -->
+
+      <section class="dialog-footer-links">
+        <a id="moreApps" href="https://peterkuo.github.io/webApps/" target="_blank" rel="noopener">All TaiOne WebApps</a>
+        <span>·</span>
+        <a id="feedback" href="https://peterkuo.github.io/webApps/feedback/?app=nz-parental-pay" target="_blank" rel="noopener">Feedback</a>
+        <span>·</span>
+        <a href="./LICENSE" dir="ltr">MIT License</a>
+      </section>
+    </div>
+  </dialog>
+
+  <div id="toast" class="toast" popover="manual" role="status" aria-live="polite">
+    <span id="toastText"></span>
+    <button id="undoBtn" type="button" class="btn-link" hidden data-text="undoBtn">Undo</button>
+  </div>
+</body>
+</html>
