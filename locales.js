@@ -106,7 +106,8 @@ const messages = {
     errPretermBreachExceeds: 'Preterm KIT breach week cannot exceed Preterm Payment Weeks.',
     errStdBreachExceeds: 'Standard KIT breach week cannot exceed Standard PPL Weeks.',
     errTopUpExceeds: 'Employer top-up weeks cannot exceed Standard PPL Weeks.',
-    moreAppsAria: 'All TaiOne WebApps'
+    moreAppsAria: 'All TaiOne WebApps',
+    author: "TaiOne sounds like Taiwan. If these little tools make your day a bit easier, I hope they’ll bring Taiwan a little closer to your heart."
   },
   'zh-TW': {
     name: '繁體中文',
@@ -213,7 +214,8 @@ const messages = {
     errPretermBreachExceeds: '早產 KIT 違規起始週不得大於早產給付週數。',
     errStdBreachExceeds: '標準 KIT 違規起始週不得大於標準 PPL 週數。',
     errTopUpExceeds: '雇主補差週數不得大於標準 PPL 週數。',
-    moreAppsAria: '所有 TaiOne 應用'
+    moreAppsAria: '所有 TaiOne 應用',
+    author: "TaiOne，諧音「臺灣」。希望你喜歡這些小工具，也因此多喜歡臺灣一點。"
   }
 };
 
