@@ -580,7 +580,7 @@ if (typeof document !== 'undefined') {
   function exportCsv() {
     if (!lastValidResult) return;
     const csvFilename = `nz-parental-pay-${state.ratePeriod.replace('/', '-')}.csv`;
-    CK.downloadCsvSnapshot(csvFilename, buildCsvRows());
+    CK.downloadCsvSnapshot(buildCsvRows(), csvFilename);
     showToast(t('csvDownloaded'));
   }
 

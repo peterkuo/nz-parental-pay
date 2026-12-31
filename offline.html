@@ -613,7 +613,7 @@ button:disabled { opacity: 0.45; cursor: not-allowed; }
   .workbench-grid[data-active-tab="detail"] .compare-bars,
   .workbench-grid[data-active-tab="detail"] .hero-foot-grid { display: none; }
   .bar-row { grid-template-columns: 5.8rem minmax(0, 1fr) 5.2rem; }
-  .field input, .field select, .btn-primary, .btn-secondary, .chip-btn, .icon-btn { min-height: var(--tap-min); }
+  .field input, .field select, .btn-primary, .btn-secondary, .btn-ghost, .chip-btn, .chip-toggle, .icon-btn { min-width: var(--tap-min); min-height: var(--tap-min); }
 }
 
 @media (max-width: 480px) {
@@ -989,7 +989,7 @@ SOFTWARE.</pre></details>
     <button id="undoBtn" type="button" class="btn-link" hidden data-text="undoBtn">Undo</button>
   </div>
 <script>
-const RELEASE = 'v002';
+const RELEASE = 'v003';
 </script>
 <script>
 'use strict';
@@ -9770,7 +9770,7 @@ if (typeof document !== 'undefined') {
   function exportCsv() {
     if (!lastValidResult) return;
     const csvFilename = `nz-parental-pay-${state.ratePeriod.replace('/', '-')}.csv`;
-    CK.downloadCsvSnapshot(csvFilename, buildCsvRows());
+    CK.downloadCsvSnapshot(buildCsvRows(), csvFilename);
     showToast(t('csvDownloaded'));
   }
 
