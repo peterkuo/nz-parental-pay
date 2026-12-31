@@ -953,6 +953,7 @@ button:disabled { opacity: 0.45; cursor: not-allowed; }
 
     <p data-text="fixedVersion"></p>
 
+      <p class="help-share-row"><button type="button" id="helpShareApp" class="help-share-app" data-text="shareApp">Share this app</button></p>
       <p class="taione-author" data-text="author">TaiOne sounds like Taiwan. If these little tools make your day a bit easier, I hope they’ll bring Taiwan a little closer to your heart.</p>
       <section class="dialog-footer-links">
         <a id="moreApps" href="https://peterkuo.github.io/webApps/" target="_blank" rel="noopener">All TaiOne WebApps</a>
@@ -989,7 +990,7 @@ SOFTWARE.</pre></details>
     <button id="undoBtn" type="button" class="btn-link" hidden data-text="undoBtn">Undo</button>
   </div>
 <script>
-const RELEASE = 'v003';
+const RELEASE = 'v004';
 </script>
 <script>
 'use strict';
@@ -1101,7 +1102,8 @@ const messages = {
     errStdBreachExceeds: 'Standard KIT breach week cannot exceed Standard PPL Weeks.',
     errTopUpExceeds: 'Employer top-up weeks cannot exceed Standard PPL Weeks.',
     moreAppsAria: 'All TaiOne WebApps',
-    author: "TaiOne sounds like Taiwan. If these little tools make your day a bit easier, I hope they’ll bring Taiwan a little closer to your heart."
+    author: "TaiOne sounds like Taiwan. If these little tools make your day a bit easier, I hope they’ll bring Taiwan a little closer to your heart.",
+    shareApp: "Share this app"
   },
   'zh-TW': {
     name: '繁體中文',
@@ -1209,7 +1211,8 @@ const messages = {
     errStdBreachExceeds: '標準 KIT 違規起始週不得大於標準 PPL 週數。',
     errTopUpExceeds: '雇主補差週數不得大於標準 PPL 週數。',
     moreAppsAria: '所有 TaiOne 應用',
-    author: "TaiOne，諧音「臺灣」。希望你喜歡這些小工具，也因此多喜歡臺灣一點。"
+    author: "TaiOne，諧音「臺灣」。希望你喜歡這些小工具，也因此多喜歡臺灣一點。",
+    shareApp: "分享這個 App"
   }
 };
 
@@ -10170,6 +10173,20 @@ if (isNodeCjs) {
     evaluateRuntimeWithDrafts
   };
 }
+})();
+
+;(() => {
+  const b = typeof document !== 'undefined' && document.getElementById('helpShareApp');
+  if (!b || b.dataset.boundShareApp) return;
+  b.dataset.boundShareApp = '1';
+  b.addEventListener('click', async () => {
+    const u = (location.protocol === 'http:' || location.protocol === 'https:') ? (location.origin + location.pathname) : location.href;
+    const title = document.title || '';
+    try {
+      if (navigator.share) { await navigator.share({ title, url: u }); return; }
+    } catch (e) { if (e && e.name === 'AbortError') return; }
+    try { await navigator.clipboard.writeText(u); } catch { window.prompt('URL', u); }
+  });
 })();
 </script>
 </body>
